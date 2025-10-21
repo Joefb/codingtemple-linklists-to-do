@@ -91,9 +91,20 @@ class LinkedList:
         self.size -= 1
         return deleted_node.data
 
+    # Get data at a specific index
+    def get_at_index(self, index):
+        if index < 0 or index >= self.size:
+            raise IndexError("Index out of bounds")
+
+        current = self.head
+        for _ in range(index):
+            current = current.next
+
+        return current.data
+
     # Display the linked list
     def display(self):
         head = self.head
         while head:
-            print(head.data, end=" -> ")
+            print(head.data)
             head = head.next
